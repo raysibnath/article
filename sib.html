@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sibnath Ray · Stories</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #faf8f5;
+      color: #1e1e2a;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- header & brand ----- */
+    .site-header {
+      padding: 32px 0 12px;
+      border-bottom: 2px solid #eae6df;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .brand h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(145deg, #2b2b3a, #4a4a62);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand h1 i {
+      -webkit-text-fill-color: #b28b6c;
+      margin-right: 8px;
+      font-size: 2.2rem;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #6b5f4f;
+      background: #ede8e0;
+      padding: 6px 18px;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    /* ----- main navigation (static) ----- */
+    .main-nav {
+      margin: 18px 0 8px;
+    }
+
+    .main-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      list-style: none;
+      gap: 28px;
+      padding: 6px 0;
+      border-top: 1px solid #e0d9cf;
+      border-bottom: 1px solid #e0d9cf;
+      background: #fcfaf7;
+      border-radius: 60px;
+      padding: 8px 28px;
+      justify-content: center;
+    }
+
+    .main-nav ul li a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2e2a24;
+      font-size: 1.05rem;
+      transition: 0.2s;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .main-nav ul li a:hover {
+      color: #a67c5c;
+      border-bottom-color: #c6aa8b;
+    }
+
+    .main-nav ul li a i {
+      margin-right: 8px;
+      color: #b28b6c;
+    }
+
+    /* ----- TAB SYSTEM (stories) ----- */
+    .tab-section {
+      margin: 40px 0 20px;
+    }
+
+    /* tab buttons */
+    .tab-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      border-bottom: 2px solid #e0d9cf;
+      padding-bottom: 8px;
+      margin-bottom: 28px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 24px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #4f4336;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f3efe9;
+      border: 1px solid transparent;
+    }
+
+    .tab-btn i {
+      color: #b28b6c;
+    }
+
+    .tab-btn:hover {
+      background: #e6dfd6;
+      border-color: #cfc1b0;
+      color: #2b241d;
+    }
+
+    .tab-btn.active {
+      background: #2b2b3a;
+      color: #f5f0ea;
+      border-color: #2b2b3a;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .tab-btn.active i {
+      color: #e4d6c4;
+    }
+
+    /* tab content panels */
+    .tab-panel {
+      display: none;
+      animation: fadePanel 0.3s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadePanel {
+      0% { opacity: 0.4; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ----- story cards (inside tabs) ----- */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minspace(280px, 1fr));
+      gap: 28px;
+      margin-top: 8px;
+    }
+
+    /* fallback for older browsers */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .story-card {
+      background: white;
+      border-radius: 28px;
+      padding: 22px 24px 26px;
+      border: 1px solid #ece6dd;
+      transition: 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+
+    .story-card:hover {
+      transform: translateY(-5px);
+      border-color: #d3c4b2;
+      box-shadow: 0 18px 30px -8px rgba(70, 50, 30, 0.08);
+    }
+
+    .story-meta {
+      font-size: 0.85rem;
+      color: #7b6e5c;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      margin-bottom: 6px;
+    }
+
+    .story-meta i {
+      margin-right: 4px;
+      color: #b28b6c;
+      width: 1.1rem;
+    }
+
+    .story-card h3 {
+      font-size: 1.5rem;
+      font-weight: 650;
+      margin: 6px 0 10px;
+      line-height: 1.3;
+    }
+
+    .story-card h3 a {
+      text-decoration: none;
+      color: #1f1d1a;
+      transition: 0.15s;
+    }
+
+    .story-card h3 a:hover {
+      color: #9e7b5e;
+    }
+
+    .story-card .summary {
+      color: #3d3a34;
+      margin: 8px 0 14px;
+      font-size: 0.97rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .story-tag {
+      display: inline-block;
+      background: #ede8e0;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: #4f4336;
+    }
+
+    .story-tag i {
+      margin-right: 4px;
+      font-size: 0.7rem;
+      color: #b28b6c;
+    }
+
+    /* ----- featured (static) above tabs ----- */
+    .featured-card {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 32px 38px;
+      margin: 16px 0 28px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.03), 0 6px 12px rgba(0, 0, 0, 0.02);
+      border: 1px solid #ece6dd;
+    }
+
+    .featured-card .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: #7b6e5c;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .featured-card .meta i {
+      margin-right: 6px;
+    }
+
+    .featured-card h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .featured-card h2 a {
+      text-decoration: none;
+      color: #1f1d1a;
+      transition: 0.15s;
+    }
+
+    .featured-card h2 a:hover {
+      color: #a67c5c;
+    }
+
+    .featured-card .excerpt {
+      font-size: 1.05rem;
+      color: #3d362e;
+      max-width: 85%;
+      border-left: 4px solid #dccfc0;
+      padding-left: 20px;
+    }
+
+    /* ----- about snippet & footer (same as before) ----- */
+    .about-snippet {
+      background: #f5f0ea;
+      border-radius: 28px;
+      padding: 20px 32px;
+      margin: 32px 0 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .about-snippet p {
+      color: #2d281f;
+      font-size: 1rem;
+      max-width: 70%;
+    }
+
+    .about-snippet p i {
+      color: #a67c5c;
+      margin-right: 8px;
+    }
+
+    .about-snippet .social-links a {
+      color: #4d3f2f;
+      margin: 0 10px;
+      font-size: 1.3rem;
+      transition: 0.15s;
+    }
+
+    .about-snippet .social-links a:hover {
+      color: #a67c5c;
+      transform: scale(1.1);
+    }
+
+    .site-footer {
+      border-top: 2px solid #e4ddd2;
+      padding: 28px 0 20px;
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      color: #5a4d3c;
+      font-size: 0.95rem;
+    }
+
+    .site-footer i {
+      color: #b28b6c;
+      margin: 0 4px;
+    }
+
+    .footer-links a {
+      color: #4f3f2d;
+      text-decoration: none;
+      margin-left: 24px;
+      font-weight: 450;
+      transition: 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: #a67c5c;
+      text-decoration: underline;
+    }
+
+    /* ----- responsive ----- */
+    @media (max-width: 700px) {
+      .brand {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .brand h1 {
+        font-size: 2.2rem;
+      }
+      .main-nav ul {
+        gap: 16px;
+        padding: 6px 18px;
+        border-radius: 40px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .featured-card {
+        padding: 22px;
+      }
+      .featured-card .excerpt {
+        max-width: 100%;
+      }
+      .about-snippet p {
+        max-width: 100%;
+        margin-bottom: 12px;
+      }
+      .about-snippet {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .site-footer {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+      .footer-links a {
+        margin: 0 12px;
+      }
+      .tab-buttons {
+        gap: 6px;
+      }
+      .tab-btn {
+        padding: 8px 16px;
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="brand">
+      <h1><i class="fas fa-feather-alt"></i> Sibnath Ray</h1>
+      <span class="tagline"><i class="fas fa-pen-fancy" style="margin-right:6px;"></i> stories &amp; fragments</span>
+    </div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#"><i class="fas fa-book-open"></i> Stories</a></li>
+        <li><a href="#"><i class="fas fa-user"></i> About</a></li>
+        <li><a href="#"><i class="fas fa-envelope"></i> Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- featured story (static) -->
+  <div class="featured-card">
+    <div class="meta">
+      <span><i class="far fa-calendar-alt"></i> July 28, 2026</span>
+      <span><i class="far fa-clock"></i> 8 min read</span>
+      <span><i class="far fa-comment"></i> 21 comments</span>
+    </div>
+    <h2><a href="#">The lighthouse keeper's last log</a></h2>
+    <div class="excerpt">
+      <i class="fas fa-quote-left" style="color:#b28b6c; opacity:0.5; margin-right:8px;"></i>
+      A haunting story of solitude, memory, and the sea — Sibnath's most beloved narrative.
+    </div>
+  </div>
+
+  <!-- TAB SECTION: different stories -->
+  <section class="tab-section">
+    <!-- tab buttons -->
+    <div class="tab-buttons" role="tablist">
+      <button class="tab-btn active" data-tab="tab-fiction" role="tab" aria-selected="true">
+        <i class="fas fa-pen-fancy"></i> Fiction
+      </button>
+      <button class="tab-btn" data-tab="tab-essays" role="tab" aria-selected="false">
+        <i class="fas fa-feather"></i> Essays
+      </button>
+      <button class="tab-btn" data-tab="tab-poetry" role="tab" aria-selected="false">
+        <i class="fas fa-leaf"></i> Poetry
+      </button>
+      <button class="tab-btn" data-tab="tab-travel" role="tab" aria-selected="false">
+        <i class="fas fa-map-pin"></i> Travel
+      </button>
+    </div>
+
+    <!-- TAB PANELS -->
+    <!-- FICTION -->
+    <div id="tab-fiction" class="tab-panel active" role="tabpanel">
+      <div class="story-grid">
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jul 20, 2026</span><span><i class="far fa-folder"></i> Fiction</span></div>
+          <h3><a href="#">The memory of salt</a></h3>
+          <p class="summary">A story about a coastal town, an old sailor, and the taste of salt that lingers long after the tide recedes.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> magical realism</span>
+        </div>
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jul 12, 2026</span><span><i class="far fa-folder"></i> Fiction</span></div>
+          <h3><a href="#">The paper boat maker</a></h3>
+          <p class="summary">An old woman folds paper boats for children, each one carrying a wish that drifts into the unknown.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> short story</span>
+        </div>
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jun 28, 2026</span><span><i class="far fa-folder"></i> Fiction</span></div>
+          <h3><a href="#">The last library on earth</a></h3>
+          <p class="summary">In a post‑apocalyptic world, a librarian preserves the last remaining books — and a secret.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> speculative</span>
+        </div>
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jun 10, 2026</span><span><i class="far fa-folder"></i> Fiction</span></div>
+          <h3><a href="#">The colour of rain</a></h3>
+          <p class="summary">A painter loses his sight but gains the ability to see the hidden colours of the rain.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> literary</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESSAYS -->
+    <div id="tab-essays" class="tab-panel" role="tabpanel">
+      <div class="story-grid">
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jul 18, 2026</span><span><i class="far fa-folder"></i> Essay</span></div>
+          <h3><a href="#">On walking and waking</a></h3>
+          <p class="summary">Sibnath reflects on the act of walking as a form of meditation and a way to reconnect with the world.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> mindfulness</span>
+        </div>
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jul 5, 2026</span><span><i class="far fa-folder"></i> Essay</span></div>
+          <h3><a href="#">The art of listening</a></h3>
+          <p class="summary">In a noisy age, Sibnath makes a case for deep listening — to others, to nature, to oneself.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> philosophy</span>
+        </div>
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jun 22, 2026</span><span><i class="far fa-folder"></i> Essay</span></div>
+          <h3><a href="#">The gift of boredom</a></h3>
+          <p class="summary">Why emptiness and boredom are fertile ground for creativity — a personal essay.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> creativity</span>
+        </div>
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jun 5, 2026</span><span><i class="far fa-folder"></i> Essay</span></div>
+          <h3><a href="#">In praise of shadows</a></h3>
+          <p class="summary">A meditation on darkness, silence, and the beauty that lives in the margins of light.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> aesthetics</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- POETRY -->
+    <div id="tab-poetry" class="tab-panel" role="tabpanel">
+      <div class="story-grid">
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jul 25, 2026</span><span><i class="far fa-folder"></i> Poetry</span></div>
+          <h3><a href="#">Seven songs for the evening</a></h3>
+          <p class="summary">A cycle of poems capturing the light, the quiet, and the ache of dusk.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> lyric</span>
+        </div>
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jul 14, 2026</span><span><i class="far fa-folder"></i> Poetry</span></div>
+          <h3><a href="#">The river remembers</a></h3>
+          <p class="summary">A long poem about a river that holds the memories of everyone who has ever touched its waters.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> narrative</span>
+        </div>
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jun 30, 2026</span><span><i class="far fa-folder"></i> Poetry</span></div>
+          <h3><a href="#">The weight of light</a></h3>
+          <p class="summary">Short poems about the fragility of joy and the persistence of hope.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> haiku · tanka</span>
+        </div>
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jun 12, 2026</span><span><i class="far fa-folder"></i> Poetry</span></div>
+          <h3><a href="#">Letters to the wind</a></h3>
+          <p class="summary">A collection of epistolary poems addressed to the invisible forces that shape us.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> free verse</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRAVEL -->
+    <div id="tab-travel" class="tab-panel" role="tabpanel">
+      <div class="story-grid">
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jul 22, 2026</span><span><i class="far fa-folder"></i> Travel</span></div>
+          <h3><a href="#">The road to the high passes</a></h3>
+          <p class="summary">Sibnath's journey through the Himalayan foothills, where clouds touch the earth.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> mountains</span>
+        </div>
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jul 8, 2026</span><span><i class="far fa-folder"></i> Travel</span></div>
+          <h3><a href="#">A week in the lavender fields</a></h3>
+          <p class="summary">Impressions from Provence — the scent, the light, and the slow pace of rural life.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> France</span>
+        </div>
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jun 20, 2026</span><span><i class="far fa-folder"></i> Travel</span></div>
+          <h3><a href="#">The ferryman's island</a></h3>
+          <p class="summary">A remote island in the archipelago, where time moves differently and stories live in the wind.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> islands</span>
+        </div>
+        <div class="story-card">
+          <div class="story-meta"><span><i class="far fa-calendar-alt"></i> Jun 2, 2026</span><span><i class="far fa-folder"></i> Travel</span></div>
+          <h3><a href="#">Dawn over the desert</a></h3>
+          <p class="summary">A solitary dawn in the Sahara — the silence, the gold, and the infinite horizon.</p>
+          <span class="story-tag"><i class="fas fa-tag"></i> desert</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- about snippet -->
+  <div class="about-snippet">
+    <p><i class="fas fa-user-edit"></i> <strong>Sibnath Ray</strong> — writer, observer, and perpetual student of the ordinary. Exploring life through fiction, essays, poetry, and travel.</p>
+    <div class="social-links">
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="RSS"><i class="fas fa-rss"></i></a>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <span><i class="far fa-copyright"></i> 2026 · Sibnath Ray — all rights reserved</span>
+    <div class="footer-links">
+      <a href="#"><i class="fas fa-rss-square"></i> RSS</a>
+      <a href="#"><i class="fas fa-envelope"></i> Newsletter</a>
+      <a href="#"><i class="fas fa-arrow-up"></i> Back to top</a>
+    </div>
+  </footer>
+
+</div> <!-- end container -->
+
+<script>
+  (function() {
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    function activateTab(tabId) {
+      // update buttons
+      tabs.forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      // update panels
+      panels.forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+    }
+
+    tabs.forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const tabId = this.dataset.tab;
+        if (tabId) {
+          activateTab(tabId);
+        }
+      });
+    });
+
+    // optional: set default from URL hash (e.g. #tab-poetry)
+    if (window.location.hash) {
+      const hash = window.location.hash.substring(1);
+      const targetTab = document.querySelector(`.tab-btn[data-tab="${hash}"]`);
+      if (targetTab) {
+        activateTab(hash);
+      }
+    }
+  })();
+</script>
+
+</body>
+</html>
